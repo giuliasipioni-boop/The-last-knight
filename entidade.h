@@ -16,6 +16,8 @@ protected:
     float gravidade;
     bool noAr;
     
+    void salvaDataBuffer(std::ostream& arquivo);
+    
 public:
     Entidade(float x, float y);
     virtual ~Entidade();
@@ -27,11 +29,12 @@ public:
     float getVelocidadeX();
     float getVelocidadeY();
     void setTempo(float tempo);
+    void setNoAr(bool noAr);
     void pousar(float posY);
     virtual void aplicarFisica();
     
     virtual void executar()=0;
-    virtual void salvar()=0;
+    virtual void salvar(std::ostream& arquivo)=0;
     
 };
 

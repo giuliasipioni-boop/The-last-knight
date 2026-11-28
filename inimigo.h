@@ -23,11 +23,11 @@ public:
     virtual ~Inimigo();
     
     void setJogadores(Jogador* jog1, Jogador* jog2);
-    //void salvarDataBuffer(std::ofstream& arquivo);
+    void salvaDataBuffer(std::ostream& arquivo);
 
     virtual void mover() = 0;
     virtual void executar() = 0;
-    virtual void salvar() = 0;
+    virtual void salvar(std::ostream& arquivo) = 0;
     virtual void danificar(Jogador* pJog)=0;
 };
 

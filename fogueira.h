@@ -15,7 +15,7 @@ public:
     virtual ~Fogueira();
 
     void executar();
-    void salvar();
+    void salvar(std::ostream& arquivo);
 
     void obstaculizar(Personagens::Personagem* pP);
 };

@@ -33,6 +33,8 @@ public:
     ~Jogo();
 
     void executar();
+    void salvar(float tempoTotal, float pontosTotal);
+    bool carregarSave(float& tempoTotal, float& pontosTotal);
 };
 
 }

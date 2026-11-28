@@ -9,11 +9,21 @@
 namespace TheLastKnights {
 namespace Fases {
 
-Fase::Fase(): lista_ents(),GC(),MaxEsqueletos(7),pJog1(nullptr),pJog2(nullptr),pontos(-1), totalInimigos(-1), pontuacao(-1.0),tempoTotal(0.0){
+using namespace Entidades;
+using namespace Personagens;
+using namespace Obstaculos;
+
+Fase::Fase():
+    lista_ents(), GC(), MaxEsqueletos(7),
+    pontos(-1), totalInimigos(-1),
+    pontuacao(-1.0), tempoTotal(0.0),
+    pJog1(nullptr), pJog2(nullptr) {
+
     GC.setLimites(1280.0, 620.0);
 }
 
-Fase::~Fase() {
+Fase::~Fase(){
+
     for (size_t i = 0; i < lista_ents.getTamanho(); i++) {
         delete lista_ents[i];
     }
@@ -21,14 +31,15 @@ Fase::~Fase() {
     lista_ents.limpar();
 }
 
+void Fase::adicionarEntidade(Entidade* pE){
 
-void Fase::adicionarEntidade(Entidades::Entidade* pE) {
     if (pE != nullptr) {
         lista_ents.incluir(pE);
     }
 }
 
-void Fase::setJogadores(Entidades::Personagens::Jogador* jog1,Entidades::Personagens::Jogador* jog2) {
+void Fase::setJogadores(Jogador* jog1, Jogador* jog2){
+
     pJog1 = jog1;
     pJog2 = jog2;
 
@@ -37,7 +48,8 @@ void Fase::setJogadores(Entidades::Personagens::Jogador* jog1,Entidades::Persona
 
     for (size_t i = 0; i < lista_ents.getTamanho(); i++) {
 
-        Entidades::Personagens::Inimigo* pI = dynamic_cast<Entidades::Personagens::Inimigo*>(lista_ents[i]);
+        Inimigo* pI =
+            dynamic_cast<Inimigo*>(lista_ents[i]);
 
         if (pI != nullptr) {
             pI->setJogadores(jog1, jog2);
@@ -45,31 +57,30 @@ void Fase::setJogadores(Entidades::Personagens::Jogador* jog1,Entidades::Persona
     }
 }
 
+void Fase::setTempo(float dt){
 
-void Fase::setTempo(float dt) {
-        GC.setTempo(dt);
-
-        for (size_t i = 0; i < lista_ents.getTamanho(); i++) {
-
-            Entidades::Entidade* pE = lista_ents[i];
-
-            if (pE != nullptr) {
-                pE->setTempo(dt);
-            }
-        }
-}
-
-
-
-void Fase::desenharEntidades() {
+    GC.setTempo(dt);
 
     for (size_t i = 0; i < lista_ents.getTamanho(); i++) {
 
-        Entidades::Entidade* pE =lista_ents[static_cast<int>(i)];
+        Entidade* pE = lista_ents[i];
+
+        if (pE != nullptr) {
+            pE->setTempo(dt);
+        }
+    }
+}
+
+void Fase::desenharEntidades(){
+
+    for (size_t i = 0; i < lista_ents.getTamanho(); i++) {
+
+        Entidade* pE = lista_ents[i];
 
         if (pE != nullptr) {
 
-            Entidades::Personagens::Personagem* pP = dynamic_cast<Entidades::Personagens::Personagem*>(pE);
+            Personagem* pP =
+                dynamic_cast<Personagem*>(pE);
 
             if (pP == nullptr || !pP->morto()) {
                 pE->desenhar();
@@ -77,119 +88,108 @@ void Fase::desenharEntidades() {
         }
     }
 }
-// Cria os esqueletos comuns as fases
-void Fase::criarEsqueletos() {
+
+// Cria esqueletos aleatoriamente
+void Fase::criarEsqueletos(){
 
     int quantidade = 3 + rand() % (MaxEsqueletos - 2);
 
-    // Posicoes possiveis dos esqueletos
     const float posicoes[7][2] = {
 
         {350.0, 500.0},
-        {450.0, 180.0},  // Plataforma 2
+        {450.0, 180.0},
         {900.0, 500.0},
-        {650.0, 80.0},   // Plataforma 3
+        {650.0, 80.0},
         {1100.0, 500.0},
         {550.0, 500.0},
         {780.0, 500.0}
-
     };
-    
+
     for (int i = 0; i < quantidade; i++) {
 
-        Entidades::Personagens::Esqueleto* pE =new Entidades::Personagens::Esqueleto(posicoes[i][0],posicoes[i][1]);
-        
-        pE->setEscala(0.8);
-        pE->virar(false);
-       
-        adicionarEntidade(pE);
-        GC.incluirInimigo(pE);
+        criarEsqueletos(
+            posicoes[i][0],
+            posicoes[i][1], 1);
     }
-    
-
 }
 
-void Fase::criarPlataformas() {
+// Cria plataformas aleatoriamente
+void Fase::criarPlataformas(){
 
-    int quantidade =3 + rand() % 5;
+    int quantidade = 3 + rand() % 5;
 
     const float posicoes[7][2] = {
 
-        {200.0, 465.0},  // Plataforma 1
-        {420.0, 335.0},  // Plataforma 2
-        {630.0, 205.0},  // Plataforma 3
-        {840.0, 320.0},  // Plataforma 4
-        {1050.0, 440.0}, // Plataforma 5
-        {950.0, 180.0},  // Plataforma 6
-        {330.0, 120.0}   // Plataforma 7
-
+        {200.0, 465.0},
+        {420.0, 335.0},
+        {630.0, 205.0},
+        {840.0, 320.0},
+        {1050.0, 440.0},
+        {950.0, 180.0},
+        {330.0, 120.0}
     };
 
     for (int i = 0; i < quantidade; i++) {
 
-        float x = posicoes[i][0];
-        float y = posicoes[i][1];
-        
-        Entidades::Obstaculos::Plataforma* pA = new Entidades::Obstaculos::Plataforma(posicoes[i][0], posicoes[i][1]);
-            
-            pA->setEscala(0.40);
-            adicionarEntidade(pA);
-            GC.incluirObstaculo(pA);
+        criarPlataformas(
+            posicoes[i][0],
+            posicoes[i][1], false);
     }
-        
 }
 
-// Organiza a criacao do cenario
-void Fase::criarCenario() {
+void Fase::criarCenario(){
 
-    Entidades::Chao* pC =
-        new Entidades::Chao(0.0, 620.0, 1280.0, 100.0);
-
-    adicionarEntidade(pC);
-    GC.incluirChao(pC);
-    
+    criarCenario(0.0, 620.0, 1280.0, 100.0);
 }
 
 void Fase::operator++(){
+
     pontos++;
 }
 
 void Fase::calcularPontos(float tempoTotal){
-    
+
     pontos = 0;
     totalInimigos = 0;
     pontuacao = 0;
-    
-    
+
     for (size_t i = 0; i < lista_ents.getTamanho(); i++) {
 
-            Entidades::Personagens::Inimigo* pI = dynamic_cast<Entidades::Personagens::Inimigo*>(lista_ents[i]);
+        Inimigo* pI =
+            dynamic_cast<Inimigo*>(lista_ents[i]);
 
-            if (pI != nullptr) {
-                totalInimigos++;
+        if (pI != nullptr) {
 
-                if (pI->morto()) {
-                    operator++();
-                }
+            totalInimigos++;
+
+            if (pI->morto()) {
+                operator++();
             }
         }
+    }
 
+    if (totalInimigos > 0 && tempoTotal > 0) {
 
-        pontuacao = (pontos * 1000.0) /(totalInimigos * tempoTotal);
+        pontuacao = (pontos * 1000.0) /
+                    (totalInimigos * tempoTotal);
 
         if (pJog2 != nullptr) {
             pontuacao /= 2;
         }
     }
+}
 
 float Fase::getPontos(){
+
     return pontuacao;
 }
 
 bool Fase::vitoria(){
+
     for (size_t i = 0; i < lista_ents.getTamanho(); i++) {
 
-        Entidades::Personagens::Inimigo* pI = dynamic_cast<Entidades::Personagens::Inimigo*>(lista_ents[i]);
+        Inimigo* pI =
+            dynamic_cast<Inimigo*>(lista_ents[i]);
 
         if (pI != nullptr && !pI->morto()) {
             return false;
@@ -198,9 +198,107 @@ bool Fase::vitoria(){
 
     return true;
 }
-    
-    
-}
+
+// Adaptado do codigo do Peteco
+Listas::ListaEntidades* Fase::getListaEntidades(){
+
+    return &lista_ents;
 }
 
+// Adaptado do codigo do monitor Stalingrado
+Esqueleto* Fase::criarEsqueletos(
+    float x, float y, int vida){
 
+    Esqueleto* pE = new Esqueleto(x, y);
+
+    pE->setVida(vida);
+    pE->setEscala(0.8);
+    pE->virar(false);
+
+    GC.incluirInimigo(pE);
+    adicionarEntidade(pE);
+
+    return pE;
+}
+
+// Adaptado do codigo do monitor Stalingrado
+Plataforma* Fase::criarPlataformas(
+    float x, float y, bool danoso){
+
+    Plataforma* pA = new Plataforma(x, y);
+
+    pA->setDanoso(danoso);
+
+    GC.incluirObstaculo(pA);
+    adicionarEntidade(pA);
+
+    return pA;
+}
+
+Chao* Fase::criarCenario(
+    float x, float y, float largura, float altura){
+
+    Chao* pC = new Chao(x, y, largura, altura);
+
+    GC.incluirChao(pC);
+    adicionarEntidade(pC);
+
+    return pC;
+}
+
+// Recupera as entidades comuns as duas fases
+bool Fase::carregarComum(std::istream& arquivo,
+                         std::string classe,
+                         float x, float y,
+                         float velX, float velY,
+                         bool noAr){
+
+    if (classe == "Esqueleto") {
+
+        int vida, direcao;
+
+        if (!(arquivo >> vida >> direcao)) {
+            return false;
+        }
+        
+        Esqueleto* pE = criarEsqueletos(x, y, vida);
+
+        pE->setDirecao(direcao);
+        pE->setVelocidade(velX, velY);
+        pE->setNoAr(noAr);
+    }
+
+    else if (classe == "Plataforma") {
+
+        bool danoso;
+
+        if (!(arquivo >> danoso)) {
+            return false;
+        }
+
+        Plataforma* pA = criarPlataformas(x, y, danoso);
+
+        pA->setVelocidade(velX, velY);
+        pA->setNoAr(noAr);
+    }
+
+    else if (classe == "Chao") {
+
+        float largura, altura;
+
+        if (!(arquivo >> largura >> altura)) {
+            return false;
+        }
+
+        criarCenario(x, y, largura, altura);
+    }
+
+    else {
+        return false;
+    }
+
+    return true;
+}
+
+}
+}

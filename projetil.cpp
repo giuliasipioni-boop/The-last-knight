@@ -38,8 +38,10 @@ void Projetil::executar() {
 }
 
 
-void Projetil::salvar() {
-    // Implementar quando fizermos o salvamento.
+void Projetil::salvar(std::ostream& arquivo) {
+    arquivo << id << " Projetil ";
+    Entidade::salvaDataBuffer(arquivo);
+    arquivo << ativo << "\n";
 }
 
 void Projetil::danificar(Personagens::Jogador* pJ) {

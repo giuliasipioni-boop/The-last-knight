@@ -13,6 +13,17 @@ bool Obstaculo::ehDanoso() const {
     return danoso;
 }
 
+void Obstaculo::setDanoso(bool danoso){
+
+    this->danoso = danoso;
+}
+
+void Obstaculo::salvaDataBuffer(std::ostream& arquivo){
+    Entidade::salvaDataBuffer(arquivo);
+    arquivo << danoso << " ";
+    
+}
+
 }
 }
 }

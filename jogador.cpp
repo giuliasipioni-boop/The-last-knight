@@ -17,6 +17,25 @@ Jogador::Jogador(float x, float y, int num) : Personagem(x, y, 5), nJog(num),dir
     }
 }
 
+//segunda construtora
+Jogador::Jogador(float x, float y, float velX, float velY, bool noAr, int vida, int num, int direcao, int ladoAtaque, bool atacando):Personagem(x, y, vida),nJog(num),direcao(direcao), atacando(atacando),ladoAtaque(ladoAtaque){
+
+    this->velX = velX;
+    this->velY = velY;
+    this->noAr = noAr;
+
+    if (pGG != nullptr) {
+        if (nJog == 1) {
+            pGG->aplicarTextura(this, "jogador1");
+        }
+        else if (nJog == 2) {
+            pGG->aplicarTextura(this, "jogador2");
+        }
+    }
+
+    virar(ladoAtaque >= 0);
+}
+
 Jogador::~Jogador(){
 }
 
@@ -57,8 +76,13 @@ void Jogador::executar() {
     }
 }
 
-void Jogador::salvar() {
-    // fazer o salvamento depois
+void Jogador::salvar(std::ostream& arquivo){
+    arquivo << id << " Jogador ";
+    Personagem::salvaDataBuffer(arquivo);
+    arquivo << nJog << " "
+            << direcao << " "
+            << ladoAtaque << " "
+            << atacando << "\n";
 }
 
 

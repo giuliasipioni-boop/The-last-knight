@@ -25,13 +25,18 @@ public:
 
     void mover();
     void inverterDirecao();
-    
+    void setDirecao(int direcao);
+
+    void setProjetil(Projetil* p);
     Projetil* getProjetil();
     void lancarProjetil();
+    void setLancouProjetil(bool lancouProjetil);
+    void setTempoLancamento(float tempoLancamento);
+    
     
     void executar();
     void danificar(Jogador* pJog);
-    void salvar();
+    void salvar(std::ostream& arquivo);
 };
 
 }

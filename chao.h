@@ -20,7 +20,7 @@ public:
     float getAltura();
     
     void executar();
-    void salvar();
+    void salvar(std::ostream& arquivo);
 };
 
 

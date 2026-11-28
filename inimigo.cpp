@@ -52,7 +52,10 @@ void Inimigo::setJogadores(Jogador* jog1, Jogador* jog2) {
     pJogador2 = jog2;
 }
 
-
+void Inimigo::salvaDataBuffer(std::ostream& arquivo){
+    Personagem::salvaDataBuffer(arquivo);
+    
+}
 
 
 }

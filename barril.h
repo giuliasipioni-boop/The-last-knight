@@ -19,10 +19,11 @@ private:
     
 public:
     Barril(float x, float y);
+    
     virtual ~Barril();
 
     void executar();
-    void salvar();
+    void salvar(std::ostream& arquivo);
 
     void obstaculizar(Personagens::Personagem* pP);
 };

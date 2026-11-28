@@ -67,6 +67,7 @@ bool Menu::cliqueEmOpcao(sf::RenderWindow& janela,sf::Text& texto) {
     return texto.getGlobalBounds().contains(mouse);
 }
 
+
 // Executa o menu principal
 void Menu::executar() {
 
@@ -126,14 +127,22 @@ void Menu::executar() {
                                 faseSelecionada = 2;
                                 break;
                             case 4:
-                                if (jogoPausado) {
+                            {
+                                std::ifstream arquivo("save.txt");
+
+                                if (arquivo.is_open()) {
+
                                     acao = 2;
                                     return;
                                 }
+
                                 break;
+                            }
                             case 5:
                                 mostrarRanking();
                                 break;
+                                
+                         
                         }
                         
                         break;
@@ -157,7 +166,9 @@ void Menu::executar() {
             sf::Color::Yellow
         );
 
-        if (!jogoPausado) {
+        std::ifstream arquivo("save.txt");
+
+        if (!arquivo.is_open()) {
             textos[4].setFillColor(sf::Color(130, 130, 130));
         }
 

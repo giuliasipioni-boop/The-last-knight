@@ -30,6 +30,11 @@ void Esqueleto::inverterDirecao() {
     virar(direcao == 1);
 }
 
+void Esqueleto::setDirecao(int direcao){
+
+    this->direcao = direcao;
+}
+
 void Esqueleto::executar(){
     if (!morto()) {
         velX = 60.0;
@@ -45,12 +50,10 @@ void Esqueleto::danificar(Jogador* pJog){
     }
 }
 
-void Esqueleto::salvar(){/*
-    arquivo << id << " Esqueletos " << getVida()
-            << " " << getPosicaoX()
-            << " " << getPosicaoY()
-            << " " << getVelocidadeX()
-            << "\n";*/
+void Esqueleto::salvar(std::ostream& arquivo){
+    arquivo << id << " Esqueleto ";
+    Inimigo::salvaDataBuffer(arquivo);
+    arquivo << direcao << "\n";
 }
 
 }
