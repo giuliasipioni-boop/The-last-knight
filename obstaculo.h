@@ -19,11 +19,14 @@ public:
     Obstaculo(float x, float y, bool danoso);
     virtual ~Obstaculo();
     
+    bool ehDanoso() const;
+    void setDanoso(bool danoso);
+    void salvaDataBuffer(std::ostream& arquivo);
+    
     virtual void executar() = 0;
-    virtual void salvar() = 0;
+    virtual void salvar(std::ostream& arquivo) = 0;
     virtual void obstaculizar(Personagens::Personagem* pP) = 0;
     
-    bool ehDanoso() const;
 };
 
 }

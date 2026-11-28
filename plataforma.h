@@ -17,8 +17,9 @@ public:
     virtual ~Plataforma();
 
     void executar();
-    void salvar();
+    void salvar(std::ostream& arquivo);
     void aplicarFisica();
+    void setDanoso(bool danoso);
     
     void obstaculizar(Personagens::Personagem* pP);
     

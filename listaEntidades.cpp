@@ -1,6 +1,7 @@
 #include "listaEntidades.h"
 #include "personagem.h"
 #include "projetil.h"
+#include "stdafx.h"
 
 namespace TheLastKnights {
 namespace Listas {
@@ -62,16 +63,14 @@ void ListaEntidades::executar() {
 }
  
 
-/*void ListaEntidades::salvar(std::ostream* arquivo)
+void ListaEntidades::salvar(std::ostream& arquivo)
 {
     const int tamanho = static_cast<int>(getTamanho());
     for (int i = 0; i < tamanho; i++)
     {
-        LEs[i]->setBuffer(arquivo);
-        LEs[i]->salvar();
-        LEs[i]->setBuffer(nullptr);
+        LEs[i]->salvar(arquivo);
     }
-}*/
+}
 
 
 }

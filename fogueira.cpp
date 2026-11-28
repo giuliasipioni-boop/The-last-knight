@@ -22,8 +22,10 @@ void Fogueira::executar(){
     }
 }
 
-void Fogueira::salvar() {
-    // Implementar junto ao sistema de salvamento do jogo.
+void Fogueira::salvar(std::ostream& arquivo){
+    arquivo << id << " Fogueira ";
+    Obstaculo::salvaDataBuffer(arquivo);
+    arquivo << "\n";
 }
 
 void Fogueira::obstaculizar(Personagens::Personagem* pP) {

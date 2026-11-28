@@ -54,6 +54,11 @@ void Mago::inverterDirecao() {
     
 }
 
+void Mago::setDirecao(int direcao){
+
+    this->direcao = direcao;
+}
+
 void Mago::executar() {
     if (!morto()){
         velX = 80.0;
@@ -70,8 +75,10 @@ void Mago::danificar(Jogador* pJog){
     }
 }
 
-void Mago::salvar(){
-    //fazer salvamento dps
+void Mago::salvar(std::ostream& arquivo){
+    arquivo << id << " Mago ";
+    Inimigo::salvaDataBuffer(arquivo);
+    arquivo << direcao << "\n";
 }
 
 }

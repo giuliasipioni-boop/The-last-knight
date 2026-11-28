@@ -23,10 +23,11 @@ void Chao::executar() {
     
 }
 
-void Chao::salvar() {
-    // fazer a salvar depois
-    //salvarDataBuffer();
-    //buffer << " CHAO";
+void Chao::salvar(std::ostream& arquivo) {
+    arquivo << id << " Chao ";
+    Entidade::salvaDataBuffer(arquivo);
+    arquivo << largura << " "
+            << altura << "\n";
 }
 
 

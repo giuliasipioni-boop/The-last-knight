@@ -25,6 +25,11 @@ void Entidade::setVelocidade(float velX, float velY){
     this->velY = velY;
 }
 
+void Entidade::setNoAr(bool noAr){
+
+    this->noAr = noAr;
+}
+
 float Entidade::getPosicaoX(){
     return x;
 }
@@ -65,6 +70,14 @@ void Entidade::aplicarFisica() {
     figura.setPosition(x, y);
     
     noAr = true;
+}
+
+void Entidade::salvaDataBuffer(std::ostream& arquivo){
+    arquivo << x << " "
+            << y << " "
+            << velX << " "
+            << velY << " "
+            << noAr << " ";
 }
 
 

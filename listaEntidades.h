@@ -4,6 +4,7 @@
 
 #include "lista.h"
 #include "entidade.h"
+#include "stdafx.h"
 
 namespace TheLastKnights {
 namespace Listas {
@@ -31,7 +32,7 @@ public:
     void percorrer(); // Lista elemento por elemento (template).
     void executar(); // Chama executar de cada Entidade.
 
-    void salvar(std::ostream* arquivo);
+    void salvar(std::ostream& arquivo);
 };
 
 }

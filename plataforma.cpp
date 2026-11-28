@@ -27,7 +27,10 @@ void Plataforma::executar() {
     }
 }
 
-void Plataforma::salvar() {
+void Plataforma::salvar(std::ostream& arquivo) {
+    arquivo << id << " Plataforma ";
+    Obstaculo::salvaDataBuffer(arquivo);
+    arquivo << "\n";
 }
 
 void Plataforma::aplicarFisica() {
@@ -35,6 +38,22 @@ void Plataforma::aplicarFisica() {
     y += velY * tempo;
 
     figura.setPosition(x, y);
+}
+
+void Plataforma::setDanoso(bool danoso){
+
+    Obstaculo::setDanoso(danoso);
+
+    if (danoso) {
+
+        pGG->aplicarTextura(this, "garras");
+        setEscala(0.15);
+    }
+    else {
+
+        pGG->aplicarTextura(this, "plataforma");
+        setEscala(0.40);
+    }
 }
 
 void Plataforma::obstaculizar(Personagens::Personagem* pP){

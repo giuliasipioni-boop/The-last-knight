@@ -6,7 +6,7 @@ namespace TheLastKnights {
 namespace Entidades {
 namespace Personagens {
 
-Rei::Rei(float x, float y): Inimigo(x, y, 3, 3), direcao(1), lancouProjetil(false), tempoLancamento(-1.0) {
+Rei::Rei(float x, float y): Inimigo(x, y, 3, 3), direcao(1),pProj(nullptr), lancouProjetil(false), tempoLancamento(-1.0) {
 
     if (pGG != 0) {
         pGG->aplicarTextura(this, "rei");
@@ -55,6 +55,17 @@ void Rei::inverterDirecao() {
     direcao *= -1;
 }
 
+
+void Rei::setDirecao(int direcao){
+
+    this->direcao = direcao;
+}
+
+void Rei::setProjetil(Projetil* p){
+
+    pProj = p;
+}
+
 Projetil* Rei::getProjetil() {
     return pProj;
 }
@@ -73,6 +84,16 @@ void Rei::lancarProjetil() {
 
         lancouProjetil = true;
     }
+}
+
+void Rei::setLancouProjetil(bool lancouProjetil){
+
+    this->lancouProjetil = lancouProjetil;
+}
+
+void Rei::setTempoLancamento(float tempoLancamento){
+
+    this->tempoLancamento = tempoLancamento;
 }
 
 void Rei::executar(){
@@ -102,8 +123,19 @@ void Rei::danificar(Jogador* pJog){
     }
 }
 
-void Rei::salvar(){
-    //fazer salvamento dps
+void Rei::salvar(std::ostream& arquivo){
+    arquivo << id << " Rei ";
+    Inimigo::salvaDataBuffer(arquivo);
+    arquivo << direcao << " "
+            << lancouProjetil << " "
+            << tempoLancamento << " ";
+        if (pProj != nullptr) {
+            arquivo << pProj->getID();
+        }
+        else {
+            arquivo << -1;
+        }
+    arquivo << "\n";
 }
 
 

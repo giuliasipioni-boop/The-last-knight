@@ -21,9 +21,10 @@ public:
 
     void mover();
     void inverterDirecao();
+    void setDirecao(int direcao);
     void executar();
     void danificar(Jogador* pJog);
-    void salvar();
+    void salvar(std::ostream& arquivo);
 
 };
 

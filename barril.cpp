@@ -13,6 +13,7 @@ Barril::Barril(float x, float y):Obstaculo(x, y, false), tamanho(0.25) {
     setEscala(tamanho);
 }
 
+
 Barril::~Barril() {
 }
 
@@ -26,7 +27,10 @@ void Barril::executar(){
     }
 }
 
-void Barril::salvar(){
+void Barril::salvar(std::ostream& arquivo){
+    arquivo << id << " Barril ";
+    Obstaculo::salvaDataBuffer(arquivo);
+    arquivo << "\n";
 }
 
 void Barril::obstaculizar(Personagens::Personagem* pP) {

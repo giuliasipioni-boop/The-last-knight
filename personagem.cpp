@@ -46,6 +46,10 @@ void Personagem::pular() {
     }
 }
 
+void Personagem::salvaDataBuffer(std::ostream& arquivo){
+    Entidade::salvaDataBuffer(arquivo);
+    arquivo << vida << " ";
+}
 
 }
 }
