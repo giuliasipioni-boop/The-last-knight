@@ -6,6 +6,8 @@
 namespace TheLastKnights {
 namespace Listas {
 
+//Codigo do Peteco
+
 ListaEntidades::ListaEntidades(){
 }
 
@@ -68,7 +70,9 @@ void ListaEntidades::salvar(std::ostream& arquivo)
     const int tamanho = static_cast<int>(getTamanho());
     for (int i = 0; i < tamanho; i++)
     {
-        LEs[i]->salvar(arquivo);
+        if (LEs[i] != nullptr){
+            LEs[i]->salvar(arquivo);
+        }
     }
 }
 

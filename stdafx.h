@@ -20,6 +20,8 @@
 #include <iomanip>
 #include <cmath>
 #include <fstream>
+#include <stdexcept>
+#include <exception>
 
 
 #endif

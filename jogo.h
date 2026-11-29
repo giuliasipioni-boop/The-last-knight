@@ -1,4 +1,3 @@
-
 #ifndef _JOGO_H_
 #define _JOGO_H_
 
@@ -22,7 +21,7 @@ private:
 
     Fases::Fase* pFaseAtual;
     int faseAtual;
-    
+
     Menu menu;
     int nJog;
 
@@ -40,4 +39,3 @@ public:
 }
 
 #endif
-

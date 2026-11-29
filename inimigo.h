@@ -19,7 +19,7 @@ protected:
 
 public:
     //construtora e destrutora
-    Inimigo(float x, float y, int vida, int nivel);
+    Inimigo(float x, float y, int nivel_maldade);
     virtual ~Inimigo();
     
     void setJogadores(Jogador* jog1, Jogador* jog2);

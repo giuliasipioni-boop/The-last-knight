@@ -5,26 +5,13 @@
 #include "fase.h"
 
 namespace TheLastKnights {
-
-namespace Entidades {
-
-    namespace Personagens {
-        class Rei;
-    }
-
-    namespace Obstaculos {
-        class Fogueira;
-    }
-
-    class Projetil;
-}
-
 namespace Fases {
 
 class Castelo : public Fase {
 
 private:
     const int MaxReis;
+    const int MaxFogueiras;
 
 protected:
     void criarInimigos();
@@ -34,25 +21,12 @@ protected:
     void criarProjeteis();
     void criarFogueiras();
 
-    // Sobrecarga dos metodos
-    Entidades::Personagens::Rei* criarReis(
-        float x, float y, int vida);
-
-    Entidades::Obstaculos::Fogueira* criarFogueiras(
-        float x, float y, bool danoso);
-
-    Entidades::Projetil* criarProjeteis(
-        float x, float y, float velX, float velY,
-        bool ativo);
-
 public:
     Castelo();
     ~Castelo();
 
     void inicializar();
     void executar();
-
-    bool carregarSalvo(std::istream& arquivo);
 };
 
 }

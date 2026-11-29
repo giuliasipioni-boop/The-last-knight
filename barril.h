@@ -19,7 +19,6 @@ private:
     
 public:
     Barril(float x, float y);
-    
     virtual ~Barril();
 
     void executar();

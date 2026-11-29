@@ -63,7 +63,7 @@ void Gerenciador_grafico::carregarImagens(){
     
 }
 
-//revisar
+
 bool Gerenciador_grafico::carregarTextura(const std::string& nome, const std::string& pasta){
     if (texturas.find(nome) != texturas.end()){
         return true;
@@ -83,7 +83,6 @@ bool Gerenciador_grafico::carregarTextura(const std::string& nome, const std::st
 }
 
 
-//revisar
 bool Gerenciador_grafico::aplicarTextura(Ente* pE, const std::string& nome){
     if (pE == nullptr){
         return false;
@@ -104,7 +103,7 @@ bool Gerenciador_grafico::aplicarTextura(Ente* pE, const std::string& nome){
     
 }
 
-//revisar
+
 void Gerenciador_grafico::configurarFundo(){
     
     std::map<std::string, sf::Texture>::iterator it;
@@ -116,12 +115,12 @@ void Gerenciador_grafico::configurarFundo(){
     
     fundo.setTexture(it->second);
     
-    fundo.setPosition(0.f, 0.f);
+    fundo.setPosition(0.0, 0.0);
     
     sf::Vector2u tamanho = it->second.getSize();
     
     if (tamanho.x > 0 && tamanho.y > 0){
-        fundo.setScale(1280.f / tamanho.x, 720.f / tamanho.y);
+        fundo.setScale(1280.0 / tamanho.x, 720.0 / tamanho.y);
     }
 }
 

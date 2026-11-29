@@ -5,7 +5,8 @@ namespace TheLastKnights {
 namespace Entidades {
 namespace Personagens {
 
-Inimigo::Inimigo(float x, float y, int vida, int nivel): Personagem(x, y, vida), nivel_maldade(nivel), pJogador1(0), pJogador2(0) {
+Inimigo::Inimigo(float x, float y, int nivel_maldade): Personagem(x, y, 0), nivel_maldade(nivel_maldade), pJogador1(0), pJogador2(0) {
+    vida = this->nivel_maldade;
 }
 
 Inimigo::~Inimigo() {
@@ -31,11 +32,11 @@ Jogador* Inimigo::escolherAlvo() {
     float distancia1 = pJogador1->getPosicaoX() - x;
     float distancia2 = pJogador2->getPosicaoX() - x;
 
-    if (distancia1 < 0.f) {
+    if (distancia1 < 0.0) {
         distancia1 = -distancia1;
     }
 
-    if (distancia2 < 0.f) {
+    if (distancia2 < 0.0) {
         distancia2 = -distancia2;
     }
 

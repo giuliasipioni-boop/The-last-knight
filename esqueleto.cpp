@@ -5,7 +5,7 @@ namespace TheLastKnights {
 namespace Entidades {
 namespace Personagens {
 
-Esqueleto::Esqueleto(float x, float y): Inimigo(x, y, 1, 1), direcao(-1) {
+Esqueleto::Esqueleto(float x, float y): Inimigo(x, y, 1), direcao(-1) {
 
     if (pGG != 0) {
         pGG->aplicarTextura(this, "esqueleto");

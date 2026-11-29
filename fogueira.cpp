@@ -6,7 +6,7 @@ namespace TheLastKnights {
 namespace Entidades {
 namespace Obstaculos {
 
-Fogueira::Fogueira(float x, float y): Obstaculo(x, y, true) {
+Fogueira::Fogueira(float x, float y): Obstaculo(x, y, true), dano(1) {
     if (pGG != nullptr) {
         pGG->aplicarTextura(this, "fogueira");
     }
@@ -38,7 +38,8 @@ void Fogueira::obstaculizar(Personagens::Personagem* pP) {
             Personagens::Jogador* pJ = dynamic_cast<Personagens::Jogador*>(pP);
 
             if (pJ != nullptr) {
-                pJ->Dano();
+                for (int i=0; i < dano && !pJ->morto(); i++)
+                    pJ->Dano();
             }
         }
     }

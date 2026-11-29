@@ -10,6 +10,9 @@ namespace Entidades {
 namespace Obstaculos {
 
 class Fogueira : public Obstaculo {
+private:
+    int dano;
+    
 public:
     Fogueira(float x, float y);
     virtual ~Fogueira();
