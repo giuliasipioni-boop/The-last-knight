@@ -22,7 +22,7 @@ public:
     Menu();
     virtual ~Menu();
 
-    virtual void executar();
+    void executar();
 
     bool carregarMenu();
     void posicionarTextos();

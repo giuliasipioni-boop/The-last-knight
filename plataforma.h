@@ -20,7 +20,6 @@ public:
     void salvar(std::ostream& arquivo);
     void aplicarFisica();
     void setDanoso(bool danoso);
-    
     void obstaculizar(Personagens::Personagem* pP);
     
 };

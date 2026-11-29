@@ -3,13 +3,11 @@
 #include "stdafx.h"
 
 namespace TheLastKnights{
+
+
 namespace Gerenciadores {
 class Gerenciador_grafico;
 }
-}
-
-
-namespace TheLastKnights {
 
 class Ente{
 protected:
@@ -24,14 +22,15 @@ public:
     Ente();
     virtual ~Ente();
     
-    virtual void executar()=0;
-    void desenhar();
     static void setGG(Gerenciadores::Gerenciador_grafico* pG);
+    void desenhar();
     void setTextura(const sf::Texture& textura);
     const sf::Drawable& getFigura() const;
     int getID();
     void setEscala(float escala);
     void virar(bool direita);
+    
+    virtual void executar()=0;
     
 };
 

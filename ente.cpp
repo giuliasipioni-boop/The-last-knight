@@ -40,13 +40,11 @@ int Ente::getID(){
 }
 
 
-//revisar
 void Ente::setEscala(float escala) {
     figura.setScale(escala, escala);
 }
 
 
-//revisar
 void Ente::virar(bool direita) {
 
     float escala = figura.getScale().y;

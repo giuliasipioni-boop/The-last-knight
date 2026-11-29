@@ -10,7 +10,9 @@ namespace TheLastKnights {
 namespace Listas {
 
 class ListaEntidades {
-//codigo do Peteco
+
+//Codigo do Peteco
+    
 private:
     Lista<Entidades::Entidade> LEs;
 

@@ -31,7 +31,7 @@ public:
     void setTempo(float tempo);
     void setNoAr(bool noAr);
     void pousar(float posY);
-    virtual void aplicarFisica();
+    void aplicarFisica();
     
     virtual void executar()=0;
     virtual void salvar(std::ostream& arquivo)=0;

@@ -6,7 +6,7 @@ namespace TheLastKnights {
 namespace Entidades {
 namespace Personagens {
 
-Rei::Rei(float x, float y): Inimigo(x, y, 3, 3), direcao(1),pProj(nullptr), lancouProjetil(false), tempoLancamento(-1.0) {
+Rei::Rei(float x, float y): Inimigo(x, y, 3), direcao(1),pProj(nullptr), lancouProjetil(false), tempoLancamento(-1.0) {
 
     if (pGG != 0) {
         pGG->aplicarTextura(this, "rei");
@@ -17,7 +17,6 @@ Rei::~Rei() {
 }
 
 
-//revisar
 void Rei::mover() {
 
     Jogador* alvo = escolherAlvo();

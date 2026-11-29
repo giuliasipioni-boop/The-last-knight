@@ -5,6 +5,7 @@ namespace TheLastKnights {
 namespace Entidades {
 
 Entidade::Entidade(float x, float y) : Ente(), x(x), y(y), velX(0.0), velY(0.0),tempo(0.0), gravidade(900.0), noAr(true){
+    
     figura.setPosition(this->x, this->y);
 }
 

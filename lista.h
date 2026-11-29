@@ -7,7 +7,8 @@
 namespace TheLastKnights {
 namespace Listas {
 
-//Codigo do PETECO 
+//Codigo do Peteco
+
 template <class TL>
 class Lista{
 private:
