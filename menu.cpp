@@ -74,7 +74,7 @@ void Menu::executar() {
     
     sf::RenderWindow& janela = pGG->getJanela();
     
-    sf::Text titulo("The Last Knight", fonteMenu, 75);
+    sf::Text titulo("The Last Knights", fonteMenu, 75);
     titulo.setPosition(330.0, 70.0);
     
     sf::Text jogadores("Jogadores", fonteMenu, 55);
