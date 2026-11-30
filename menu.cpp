@@ -1,5 +1,6 @@
 #include "menu.h"
 #include "gerenciador_grafico.h"
+#include "jogo.h"
 #include "stdafx.h"
 
 #define FONTE "imagens/fonte.ttf"
@@ -7,7 +8,7 @@
 namespace TheLastKnights {
 using namespace std;
 
-Menu::Menu():Ente(),nJog(1),faseSelecionada(1),acao(0),jogoPausado(false) {
+Menu::Menu(): Ente(), pJog(nullptr), nJog(1),faseSelecionada(1), acao(0), jogoPausado(false){
 }
 
 Menu::~Menu() {
@@ -92,8 +93,14 @@ void Menu::executar() {
             
             if (evento.type == sf::Event::KeyPressed) {
                 if (evento.key.code == sf::Keyboard::Enter) {
-                    acao = 1;
-                    return;
+
+                    if (pJog != nullptr){
+                        pJog->setNJog(nJog);
+                        pJog->setFaseAtual(faseSelecionada);
+
+                        acao = 1;
+                        return;
+                    }
                 }
                 
                 if (evento.key.code == sf::Keyboard::Escape && jogoPausado) {
@@ -154,12 +161,8 @@ void Menu::executar() {
     }
 }
 
-int Menu::getNJog() const {
-    return nJog;
-}
-
-int Menu::getFaseSelecionada() const {
-    return faseSelecionada;
+void Menu::setJogo(Jogo* pJ){
+    pJog = pJ;
 }
 
 int Menu::getAcao() const {
