@@ -628,7 +628,7 @@
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_STYLE = Automatic;
-				INFOPLIST_FILE = "the last knight/the last knight-Info.plist";
+				INFOPLIST_FILE = "/Users/giuliapizatosipioni/the last knight/the last knight/the last knight-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -640,7 +640,7 @@
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_STYLE = Automatic;
-				INFOPLIST_FILE = "the last knight/the last knight-Info.plist";
+				INFOPLIST_FILE = "/Users/giuliapizatosipioni/the last knight/the last knight/the last knight-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
 				PRODUCT_NAME = "$(TARGET_NAME)";

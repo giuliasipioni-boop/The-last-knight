@@ -72,8 +72,6 @@ bool Gerenciador_grafico::carregarTextura(const std::string& nome, const std::st
     sf::Texture& textura = texturas[nome];
     
     if (!textura.loadFromFile(pasta)){
-        std::cerr << "Erro ao carregar: " << pasta << std::endl;
-        
         texturas.erase(nome);
         return false;
     }
@@ -92,8 +90,6 @@ bool Gerenciador_grafico::aplicarTextura(Ente* pE, const std::string& nome){
     it = texturas.find(nome);
     
     if (it == texturas.end()){
-        std::cerr << "Textura nao encontrada: " << nome << std::endl;
-        
         return false;
     }
     
