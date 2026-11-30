@@ -120,9 +120,17 @@ void Jogo::executar(){
                 // Venceu a Masmorra
                 if (faseAtual == 1) {
                     delete pFaseAtual;
+                    
                     pFaseAtual = new Fases::Castelo();
+                    
+                    pJog1->setVida(5);
+                    if (pJog2 != nullptr){
+                        pJog2->setVida(5);
+                    }
+                    
                     pFaseAtual->inicializar();
                     pFaseAtual->setJogadores(pJog1, pJog2);
+                    
                     faseAtual = 2;
                     tempoTotal = 0.0;
                     relogio.restart();

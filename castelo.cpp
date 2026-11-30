@@ -12,7 +12,7 @@ using namespace Personagens;
 using namespace Obstaculos;
 
 Castelo::Castelo():
-    Fase(), MaxReis(5), MaxFogueiras(5){
+    Fase(), MaxReis(4), MaxFogueiras(5){
 
 }
 
@@ -36,11 +36,11 @@ void Castelo::criarReis(){
     int quantidade = 3 + rand() % (MaxReis - 2);
 
     const float posicoes[5][2] = {
-        {620.0, 450.0},
-        {690.0, 30.0},
+        {450.0, 450.0},
+        {650.0, 60.0},
         {1180.0, 450.0},
-        {490.0, 80.0},
-        {850.0, 450.0},
+        {440.0, 190.0},
+        {860.0, 175.0}
     };
 
     for (int i = 0; i < quantidade; i++) {
@@ -85,11 +85,11 @@ void Castelo::criarFogueiras(){
     
     int quantidade = 3 + rand() % (MaxFogueiras - 2);
     const float posicoes[5][2] = {
-        {450.0, 550.0},
-        {730.0, 550.0},
-        {1000.0, 550.0},
-        {580.0, 550.0},
-        {1150.0, 550.0}
+        {350.0, 550.0},
+        {750.0, 550.0},
+        {1150.0, 550.0},
+        {550.0, 550.0},
+        {950.0, 550.0}
     };
 
     for (int i = 0; i < quantidade; i++) {
