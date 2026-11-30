@@ -14,9 +14,10 @@
 
 namespace TheLastKnights {
 
-Jogo::Jogo(): GG(), GE(nullptr), pJog1(nullptr), pJog2(nullptr), pFaseAtual(nullptr), faseAtual(1), menu(), nJog(1){
-    
+Jogo::Jogo(): GG(), GE(nullptr), pJog1(nullptr),pJog2(nullptr), pFaseAtual(nullptr), faseAtual(1), menu(), nJog(1){
+
     Ente::setGG(&GG);
+    menu.setJogo(this);
 }
 
 Jogo::~Jogo(){
@@ -52,11 +53,10 @@ void Jogo::executar(){
         }
         
         else if (menu.getAcao() == 1){
-            nJog = menu.getNJog();
-            faseAtual = menu.getFaseSelecionada();
-            pJog1 = new Entidades::Personagens::Jogador(50.0, 300.0, 1);
+            
+            pJog1 = new Entidades::Personagens::Jogador(40.0, 300.0, 1);
             if (nJog == 2){
-                pJog2 = new Entidades::Personagens::Jogador(150.0, 300.0, 2);
+                pJog2 = new Entidades::Personagens::Jogador(125.0, 300.0, 2);
             }
             if (faseAtual == 1){
                 pFaseAtual = new Fases::Masmorra();
@@ -123,9 +123,9 @@ void Jogo::executar(){
                     
                     pFaseAtual = new Fases::Castelo();
                     
-                    pJog1->setVida(5);
+                    pJog1->setVida(10);
                     if (pJog2 != nullptr){
-                        pJog2->setVida(5);
+                        pJog2->setVida(10);
                     }
                     
                     pFaseAtual->inicializar();
@@ -168,7 +168,15 @@ void Jogo::executar(){
     }
 }
 
-// Adaptado do codigo do monitor Peteco
+void Jogo::setNJog(int nJog){
+    this->nJog = nJog;
+}
+
+void Jogo::setFaseAtual(int fase){
+    faseAtual = fase;
+}
+
+// Adaptado do codigo do Peteco
 void Jogo::salvar(float tempoTotal, float pontosTotal){
     std::ofstream arquivo("save.txt");
     if (!arquivo.is_open()) {

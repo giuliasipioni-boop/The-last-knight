@@ -122,14 +122,14 @@ void Fase::criarEsqueletos(){
 
 void Fase::criarPlataformas(){
 
-    int quantidade = 3 + rand() % 5;
+    int quantidade = 3 + rand() % (MaxPlataformas - 2);
 
     const float posicoes[7][2] = {
         {200.0, 465.0},
         {420.0, 335.0},
         {630.0, 205.0},
         {840.0, 320.0},
-        {1050.0, 440.0},
+        {1050.0, 375.0},
         {950.0, 180.0},
         {330.0, 120.0}
     };

@@ -8,12 +8,16 @@
 
 namespace TheLastKnights {
 
+class Jogo;
+
 class Menu : public Ente {
 private:
     int nJog;
     int faseSelecionada;
     int acao;
     bool jogoPausado;
+    
+    Jogo* pJog;
 
     sf::Font fonteMenu;
     std::vector<sf::Text> textos;
@@ -29,8 +33,7 @@ public:
 
     bool cliqueEmOpcao(sf::RenderWindow& janela,sf::Text& texto);
 
-    int getNJog() const;
-    int getFaseSelecionada() const;
+    void setJogo(Jogo* pJ);
     int getAcao() const;
 
     void setJogoPausado(bool pausado);

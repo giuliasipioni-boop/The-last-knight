@@ -32,6 +32,8 @@ public:
     ~Jogo();
 
     void executar();
+    void setNJog(int nJog);
+    void setFaseAtual(int fase);
     void salvar(float tempoTotal, float pontosTotal);
     bool carregarSave(float& tempoTotal, float& pontosTotal);
 };
