@@ -228,12 +228,10 @@ void Menu::mostrarRanking() {
                 janela.close();
                 return;
             }
-            if (evento.type == sf::Event::KeyPressed &&
-                evento.key.code == sf::Keyboard::Escape) {
+            if (evento.type == sf::Event::KeyPressed && evento.key.code == sf::Keyboard::Escape) {
                 return;
             }
-            if (evento.type == sf::Event::MouseButtonPressed &&
-                evento.mouseButton.button == sf::Mouse::Left) {
+            if (evento.type == sf::Event::MouseButtonPressed && evento.mouseButton.button == sf::Mouse::Left) {
                 
                 if (cliqueEmOpcao(janela, voltar)) {
                     return;
@@ -258,6 +256,8 @@ void Menu::mostrarRanking() {
             
             pGG->desenharFigura(texto);
         }
+        
+        pGG->mostrarJogo();
     }
 }
 

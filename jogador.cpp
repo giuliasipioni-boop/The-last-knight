@@ -5,7 +5,7 @@ namespace TheLastKnights {
 namespace Entidades {
 namespace Personagens {
 
-Jogador::Jogador(float x, float y, int num) : Personagem(x, y, 10), nJog(num),direcao(0),atacando(false), ladoAtaque(direcao){
+Jogador::Jogador(float x, float y, int num) : Personagem(x, y, 5), nJog(num),direcao(0),atacando(false), ladoAtaque(direcao){
     
     if (pGG != 0) {
         if (nJog == 1) {
