@@ -389,7 +389,7 @@ bool Jogo::carregarSave(float& tempoTotal,float& pontosTotal){
                 Projetil* pP = new Projetil(x, y, velX, velY);
                 pP->setEscala(0.04);
                 pP->setNoAr(noAr);
-                pP->setAsssociado(true);
+                pP->setAssociado(true);
                 if (!ativo) {
                     pP->desativar();
                 }

@@ -28,7 +28,7 @@ bool Projetil::estaAssociado() const{
     return associado;
 }
 
-void Projetil::setAsssociado(bool associado){
+void Projetil::setAssociado(bool associado){
     this->associado = associado;
 }
 
