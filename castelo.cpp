@@ -70,7 +70,7 @@ void Castelo::criarProjeteis(){
                 adicionarEntidade(pProj);
                 incluirGCProjetil(pProj);
                 
-                pProj->setAsssociado(true);
+                pProj->setAssociado(true);
             }
         }
     }

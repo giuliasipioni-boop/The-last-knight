@@ -23,7 +23,7 @@ public:
     bool estaAtivo() const;
     void desativar();
     bool estaAssociado() const;
-    void setAsssociado(bool associado);
+    void setAssociado(bool associado);
 
     void executar();
     void salvar(std::ostream& arquivo);
